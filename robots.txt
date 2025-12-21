@@ -1,0 +1,48 @@
+# Robots.txt for ddeco.si
+# Allow all search engines and AI crawlers to crawl the site
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://ddeco.si/sitemap.xml
+
+# Crawl-delay for polite crawling (optional)
+Crawl-delay: 1
+
+# AI Crawler Permissions for GEO
+# GPTBot - ChatGPT/OpenAI
+User-agent: GPTBot
+Allow: /
+
+# ClaudeBot - Anthropic Claude
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+
+# Google AI (Gemini, AI Overviews)
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft Copilot/Bing AI
+User-agent: Bingbot
+Allow: /
+
+# Common Crawl (used for AI training)
+User-agent: CCBot
+Allow: /
+
+# Cohere AI
+User-agent: cohere-ai
+Allow: /
+
+# Meta AI
+User-agent: FacebookBot
+Allow: /
+
+# Amazon AI
+User-agent: Amazonbot
+Allow: /

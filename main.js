@@ -1,10 +1,27 @@
-// Header scroll effect
+// Header scroll effect & Floating CTA visibility
 const header = document.getElementById('header');
+const floatingCta = document.getElementById('floating-cta');
+const contactSection = document.getElementById('kontakt');
+
 window.addEventListener('scroll', () => {
+    // Header scroll effect
     if (window.scrollY > 50) {
         header.classList.add('scrolled');
     } else {
         header.classList.remove('scrolled');
+    }
+
+    // Show floating CTA after scrolling past hero (300px)
+    // Hide when near contact section
+    if (floatingCta) {
+        const contactRect = contactSection ? contactSection.getBoundingClientRect() : null;
+        const nearContact = contactRect && contactRect.top < window.innerHeight && contactRect.bottom > 0;
+
+        if (window.scrollY > 300 && !nearContact) {
+            floatingCta.classList.add('visible');
+        } else {
+            floatingCta.classList.remove('visible');
+        }
     }
 });
 
@@ -33,16 +50,16 @@ if (contactForm) {
         e.preventDefault();
         const btn = contactForm.querySelector('button');
         const originalText = btn.innerText;
-        
+
         btn.innerText = 'Pošiljanje...';
         btn.disabled = true;
-        
+
         // Simulate network request
         setTimeout(() => {
             btn.innerText = 'Sporočilo poslano!';
             btn.style.background = '#00c853';
             contactForm.reset();
-            
+
             setTimeout(() => {
                 btn.innerText = originalText;
                 btn.style.background = '';
@@ -61,5 +78,95 @@ if (mobileToggle) {
         // In a real scenario, we'd add a class to show the menu
         // For this high-end look, we'll keep it simple or implement a full overlay
         alert("Mobilni meni v izdelavi - uporabite drsenje za ogled strani.");
+    });
+}
+
+// Exit Intent Popup
+const exitPopup = document.getElementById('exit-popup');
+const exitPopupClose = document.getElementById('exit-popup-close');
+const exitPopupForm = document.getElementById('exit-popup-form');
+let exitPopupShown = false;
+
+// Check if popup was already shown in this session
+const popupDismissed = sessionStorage.getItem('exitPopupDismissed');
+
+// Exit intent detection (mouse leaves viewport at top)
+document.addEventListener('mouseleave', (e) => {
+    // Only trigger when mouse leaves from the top of the page
+    if (e.clientY < 10 && !exitPopupShown && !popupDismissed) {
+        showExitPopup();
+    }
+});
+
+// Also show after 30 seconds if user hasn't interacted much
+let exitTimeout = setTimeout(() => {
+    if (!exitPopupShown && !popupDismissed && window.scrollY < 500) {
+        showExitPopup();
+    }
+}, 30000);
+
+function showExitPopup() {
+    if (exitPopup && !exitPopupShown) {
+        exitPopup.classList.add('active');
+        exitPopup.setAttribute('aria-hidden', 'false');
+        exitPopupShown = true;
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function hideExitPopup() {
+    if (exitPopup) {
+        exitPopup.classList.remove('active');
+        exitPopup.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        sessionStorage.setItem('exitPopupDismissed', 'true');
+    }
+}
+
+// Close popup handlers
+if (exitPopupClose) {
+    exitPopupClose.addEventListener('click', hideExitPopup);
+}
+
+// Close on overlay click (not on popup content)
+if (exitPopup) {
+    exitPopup.addEventListener('click', (e) => {
+        if (e.target === exitPopup) {
+            hideExitPopup();
+        }
+    });
+}
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && exitPopup?.classList.contains('active')) {
+        hideExitPopup();
+    }
+});
+
+// Handle exit popup form submission
+if (exitPopupForm) {
+    exitPopupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = exitPopupForm.querySelector('button');
+        const input = exitPopupForm.querySelector('input');
+        const originalText = btn.innerText;
+
+        btn.innerText = 'Pošiljanje...';
+        btn.disabled = true;
+
+        // Simulate submission
+        setTimeout(() => {
+            btn.innerText = '✓ Uspešno poslano!';
+            btn.style.background = '#00c853';
+
+            setTimeout(() => {
+                hideExitPopup();
+                btn.innerText = originalText;
+                btn.style.background = '';
+                btn.disabled = false;
+                input.value = '';
+            }, 2000);
+        }, 1000);
     });
 }
