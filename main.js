@@ -43,29 +43,60 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 revealElements.forEach(el => revealObserver.observe(el));
 
-// Form handling (Mockup)
+// Form handling with n8n webhook
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = contactForm.querySelector('button');
         const originalText = btn.innerText;
 
+        // Get form data
+        const formData = {
+            name: contactForm.querySelector('#name').value,
+            email: contactForm.querySelector('#email').value,
+            message: contactForm.querySelector('#message').value
+        };
+
         btn.innerText = 'Pošiljanje...';
         btn.disabled = true;
 
-        // Simulate network request
-        setTimeout(() => {
-            btn.innerText = 'Sporočilo poslano!';
-            btn.style.background = '#00c853';
-            contactForm.reset();
+        try {
+            // Send to n8n webhook
+            const response = await fetch('https://n8n-self-host-dejan.onrender.com/webhook/14052371-fe45-4590-b193-e374c07c849d', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+
+            if (response.ok) {
+                // Success
+                btn.innerText = '✓ Sporočilo uspešno poslano!';
+                btn.style.background = '#00c853';
+                contactForm.reset();
+
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 3000);
+            } else {
+                throw new Error('Network response was not ok');
+            }
+        } catch (error) {
+            // Error handling
+            console.error('Error:', error);
+            btn.innerText = '✗ Napaka pri pošiljanju';
+            btn.style.background = '#f44336';
 
             setTimeout(() => {
                 btn.innerText = originalText;
                 btn.style.background = '';
                 btn.disabled = false;
             }, 3000);
-        }, 1500);
+        }
     });
 }
 

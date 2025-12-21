@@ -1,0 +1,9 @@
+# Redirect old hash URLs to new clean URLs
+/#storitve/*  /storitve/  301
+/#kontakt/*   /kontakt/   301
+/#faq/*       /faq/       301
+
+# Handle SPA-style navigation - serve index.html for clean URLs
+/storitve     /storitve/  301
+/kontakt      /kontakt/   301
+/faq          /faq/       301

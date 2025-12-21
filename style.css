@@ -74,15 +74,40 @@ nav {
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.logo-img {
+    height: 48px;
+    width: auto;
+    display: block;
+    /* Perfect the blending: lower brightness further to ensure background is #000, then high contrast to recover logo intensity */
+    filter: hue-rotate(90deg) brightness(0.65) contrast(3) saturate(1.2);
+    mix-blend-mode: screen;
+}
+
+.logo-text {
     font-size: 1.8rem;
     font-weight: 800;
     letter-spacing: -1px;
-    color: var(--white);
-    text-decoration: none;
+    color: var(--text-main);
 }
 
-.logo span {
-    color: var(--primary);
+.logo-text span {
+    background: var(--grad-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
 }
 
 /* Mobile Menu Toggle Button */
@@ -141,14 +166,17 @@ nav {
     position: relative;
     z-index: 10;
     text-align: center;
-    max-width: 800px;
+    max-width: 850px;
+    padding-top: 4rem;
+    /* Offset for fixed header */
 }
 
 .hero-section h1 {
-    font-size: clamp(3rem, 8vw, 5rem);
+    font-size: clamp(2.5rem, 6vw, 4rem);
     font-weight: 800;
     line-height: 1.1;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    letter-spacing: -1px;
 }
 
 .hero-section h1 span {
@@ -159,12 +187,13 @@ nav {
 }
 
 .hero-section p {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     color: var(--text-dim);
-    margin-bottom: 2.5rem;
-    max-width: 600px;
+    margin-bottom: 3rem;
+    max-width: 650px;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.7;
 }
 
 .hero-btns {
@@ -281,6 +310,117 @@ nav {
 
 .service-card p {
     color: var(--text-dim);
+}
+
+/* Service Features List */
+.service-features {
+    list-style: none;
+    margin-top: 1.5rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.service-features li {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.8rem;
+    background: rgba(131, 58, 180, 0.15);
+    border: 1px solid rgba(131, 58, 180, 0.25);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+.service-features li::before {
+    content: '✓';
+    margin-right: 0.5rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.service-features li:hover {
+    background: rgba(131, 58, 180, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Hero Subtitle */
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 500;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.hero-section p strong {
+    color: var(--text-main);
+}
+
+/* Why Us Section */
+.why-us-section {
+    padding: 6rem 0;
+}
+
+.why-us-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.why-us-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    text-align: left;
+}
+
+.why-us-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.why-us-item p {
+    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.why-us-item:hover {
+    border-color: rgba(131, 58, 180, 0.4);
+}
+
+@media (max-width: 768px) {
+    .why-us-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-us-item {
+        padding: 1.25rem 1.5rem;
+    }
+}
+
+/* Contact CTA Text */
+.contact-cta-text {
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.contact-cta-text strong {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.1rem;
 }
 
 /* FAQ Section */
@@ -465,14 +605,29 @@ footer {
 }
 
 .footer-logo {
-    font-size: 1.5rem;
-    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     text-decoration: none;
-    color: var(--white);
+    margin-bottom: 0.5rem;
 }
 
-.footer-logo span {
-    color: var(--primary);
+.footer-logo .logo-img {
+    height: 32px;
+}
+
+.footer-logo .logo-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.footer-logo .logo-text span {
+    background: var(--grad-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
 }
 
 .footer-content p {
@@ -754,5 +909,98 @@ footer {
 
     .exit-popup-offer {
         font-size: 1rem;
+    }
+}
+
+/* Page Hero (Subpages) */
+.page-hero {
+    padding: 10rem 0 4rem;
+    text-align: center;
+    background: radial-gradient(circle at top, rgba(131, 58, 180, 0.15) 0%, transparent 50%);
+}
+
+.page-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+
+.page-hero h1 span {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.page-hero p {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* CTA Section (Subpages) */
+.cta-section {
+    padding: 4rem 0 8rem;
+}
+
+.cta-wrapper {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.cta-wrapper h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.cta-wrapper h2 span {
+    background: var(--grad-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cta-wrapper p {
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+}
+
+/* Active navigation link */
+.nav-links a.active {
+    color: var(--white);
+}
+
+.nav-links a.active:not(.btn-primary) {
+    position: relative;
+}
+
+.nav-links a.active:not(.btn-primary)::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--grad-neon);
+    border-radius: 2px;
+}
+
+/* Mobile adjustments for subpages */
+@media (max-width: 768px) {
+    .page-hero {
+        padding: 8rem 0 3rem;
+    }
+
+    .cta-section {
+        padding: 3rem 0 5rem;
+    }
+
+    .cta-wrapper h2 {
+        font-size: 1.8rem;
     }
 }
