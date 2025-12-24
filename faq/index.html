@@ -125,6 +125,25 @@
         ]
     }
     </script>
+
+    <!-- Structured Data - WebPage with Speakable -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "FAQ - Pogosta vprašanja | ddeco.si",
+        "description": "Odgovori na najpogostejša vprašanja o izdelavi spletnih strani, spletnih trgovin, aplikacij po meri in avtomatizaciji poslovanja.",
+        "url": "https://ddeco.si/faq/",
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".page-hero h1", ".page-hero p", ".faq-question", ".faq-answer p"]
+        },
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "ddeco.si"
+        }
+    }
+    </script>
 </head>
 
 <body>
@@ -136,6 +155,7 @@
             </a>
             <ul class="nav-links">
                 <li><a href="/storitve/">Storitve</a></li>
+                <li><a href="/blog/avtomatizacija-poslovanja-za-mala-podjetja.html">Blog</a></li>
                 <li><a href="/faq/" class="active">FAQ</a></li>
                 <li><a href="/kontakt/" class="btn-primary">Kontakt</a></li>
             </ul>

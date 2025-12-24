@@ -127,6 +127,21 @@ nav {
     height: 2px;
     background: var(--white);
     transition: var(--transition);
+    transform-origin: center;
+}
+
+/* Hamburger Animation */
+header.nav-active .mobile-menu-toggle span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+header.nav-active .mobile-menu-toggle span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+header.nav-active .mobile-menu-toggle span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
 }
 
 @media (max-width: 768px) {
@@ -638,7 +653,39 @@ footer {
 /* Mobile Adjustments */
 @media (max-width: 768px) {
     .nav-links {
-        display: none;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: var(--bg-dark);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transition: var(--transition);
+        z-index: 999;
+        padding: 2rem;
+    }
+
+    header.nav-active .nav-links {
+        right: 0;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        font-size: 1.5rem;
+        display: block;
+        padding: 1rem;
+    }
+
+    .nav-links .btn-primary {
+        width: fit-content;
+        margin: 0 auto;
     }
 
     .hero-section {
@@ -990,7 +1037,6 @@ footer {
     border-radius: 2px;
 }
 
-/* Mobile adjustments for subpages */
 @media (max-width: 768px) {
     .page-hero {
         padding: 8rem 0 3rem;
@@ -1002,5 +1048,172 @@ footer {
 
     .cta-wrapper h2 {
         font-size: 1.8rem;
+    }
+}
+
+/* Cited Sources / Statistics Section */
+.sources-section {
+    padding: 6rem 0;
+    background: radial-gradient(circle at center, rgba(88, 81, 219, 0.08) 0%, transparent 60%);
+}
+
+.sources-section .section-title p {
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--grad-neon);
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.stat-description {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.stat-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    background: rgba(131, 58, 180, 0.1);
+    border-radius: 20px;
+    transition: var(--transition);
+}
+
+.stat-source:hover {
+    background: rgba(131, 58, 180, 0.2);
+    color: var(--text-main);
+}
+
+.stat-source cite {
+    font-style: normal;
+}
+
+/* Sources list at bottom */
+.sources-list {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sources-list h4 {
+    font-size: 1rem;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.sources-list ol {
+    list-style: none;
+    counter-reset: sources;
+    padding: 0;
+    margin: 0;
+}
+
+.sources-list li {
+    counter-increment: sources;
+    padding: 0.5rem 0;
+    padding-left: 2rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.sources-list li:last-child {
+    border-bottom: none;
+}
+
+.sources-list li::before {
+    content: "[" counter(sources) "]";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.sources-list a {
+    color: var(--text-main);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.sources-list a:hover {
+    color: var(--primary);
+}
+
+/* Mobile adjustments for stats */
+@media (max-width: 768px) {
+    .sources-section {
+        padding: 4rem 0;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        padding: 1.5rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+    }
+
+    .stat-label {
+        font-size: 1rem;
+    }
+
+    .sources-list {
+        padding: 1.5rem;
     }
 }

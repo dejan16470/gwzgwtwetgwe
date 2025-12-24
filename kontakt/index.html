@@ -77,6 +77,40 @@
         ]
     }
     </script>
+
+    <!-- Structured Data - ContactPage -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Kontakt - ddeco.si",
+        "description": "Kontaktirajte nas za brezplačen posvet. Skupaj bomo ustvarili digitalno rešitev, ki bo avtomatizirala vaše procese in povečala prodajo.",
+        "url": "https://ddeco.si/kontakt/",
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "ddeco.si",
+            "url": "https://ddeco.si",
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "availableLanguage": ["Slovenian", "English"],
+                "areaServed": {
+                    "@type": "Country",
+                    "name": "Slovenia"
+                }
+            }
+        },
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".page-hero h1", ".page-hero p", ".contact-header h2"]
+        },
+        "potentialAction": {
+            "@type": "CommunicateAction",
+            "target": "https://ddeco.si/kontakt/",
+            "name": "Zahtevaj brezplačen posvet"
+        }
+    }
+    </script>
 </head>
 
 <body>
@@ -88,6 +122,7 @@
             </a>
             <ul class="nav-links">
                 <li><a href="/storitve/">Storitve</a></li>
+                <li><a href="/blog/avtomatizacija-poslovanja-za-mala-podjetja.html">Blog</a></li>
                 <li><a href="/faq/">FAQ</a></li>
                 <li><a href="/kontakt/" class="btn-primary active">Kontakt</a></li>
             </ul>

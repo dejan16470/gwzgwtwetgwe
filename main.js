@@ -106,11 +106,24 @@ const navLinks = document.querySelector('.nav-links');
 
 if (mobileToggle) {
     mobileToggle.addEventListener('click', () => {
-        // In a real scenario, we'd add a class to show the menu
-        // For this high-end look, we'll keep it simple or implement a full overlay
-        alert("Mobilni meni v izdelavi - uporabite drsenje za ogled strani.");
+        header.classList.toggle('nav-active');
+        const isOpen = header.classList.contains('nav-active');
+        mobileToggle.setAttribute('aria-expanded', isOpen);
+
+        // Prevent scroll when menu is open
+        document.body.style.overflow = isOpen ? 'hidden' : '';
     });
 }
+
+// Close menu when clicking links
+const mobileLinks = navLinks.querySelectorAll('a');
+mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        header.classList.remove('nav-active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    });
+});
 
 // Exit Intent Popup
 const exitPopup = document.getElementById('exit-popup');

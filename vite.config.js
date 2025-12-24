@@ -9,6 +9,7 @@ export default defineConfig({
                 storitve: resolve(__dirname, 'storitve/index.html'),
                 kontakt: resolve(__dirname, 'kontakt/index.html'),
                 faq: resolve(__dirname, 'faq/index.html'),
+                blogAutomatizacija: resolve(__dirname, 'blog/avtomatizacija-poslovanja-za-mala-podjetja.html'),
             },
         },
     },
