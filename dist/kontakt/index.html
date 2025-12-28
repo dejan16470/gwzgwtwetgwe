@@ -76,16 +76,58 @@
         ]
     }
     </script>
-  <script type="module" crossorigin src="/assets/main-B4O73D4S.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-BlJuhkSR.css">
+
+    <!-- Structured Data - ContactPage -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Kontakt - ddeco.si",
+        "description": "Kontaktirajte nas za brezplačen posvet. Skupaj bomo ustvarili digitalno rešitev, ki bo avtomatizirala vaše procese in povečala prodajo.",
+        "url": "https://ddeco.si/kontakt/",
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "ddeco.si",
+            "url": "https://ddeco.si",
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "availableLanguage": ["Slovenian", "English"],
+                "areaServed": {
+                    "@type": "Country",
+                    "name": "Slovenia"
+                }
+            }
+        },
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".page-hero h1", ".page-hero p", ".contact-header h2"]
+        },
+        "potentialAction": {
+            "@type": "CommunicateAction",
+            "target": "https://ddeco.si/kontakt/",
+            "name": "Zahtevaj brezplačen posvet"
+        }
+    }
+    </script>
+  <script type="module" crossorigin src="/assets/main-BqKrmpUX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BOYdcJnS.css">
 </head>
 
 <body>
     <header id="header" role="banner">
         <nav class="container" role="navigation" aria-label="Glavna navigacija">
-            <a href="/" class="logo" aria-label="ddeco.si domača stran">ddeco<span>.si</span></a>
+            <a href="/" class="logo" aria-label="ddeco.si domača stran">
+                <img src="/img/logo.jpg" alt="ddeco.si logo" class="logo-img">
+                <span class="logo-text">ddeco<span>.si</span></span>
+            </a>
             <ul class="nav-links">
+                <button class="mobile-menu-close" id="mobile-close" aria-label="Zapri meni">
+                    <span>&times;</span>
+                </button>
+                <li><a href="/">Domov</a></li>
                 <li><a href="/storitve/">Storitve</a></li>
+                <li><a href="/blog/">Blog</a></li>
                 <li><a href="/faq/">FAQ</a></li>
                 <li><a href="/kontakt/" class="btn-primary active">Kontakt</a></li>
             </ul>
@@ -110,6 +152,13 @@
             <div class="container">
                 <div class="glass-card contact-wrapper">
                     <div class="contact-header">
+                        <div class="contact-info">
+                            <p class="contact-label">Kontaktirajte nas:</p>
+                            <a href="mailto:info@ddeco.si" class="contact-email-link">
+                                <span class="email-icon">✉️</span>
+                                <span class="email-text">info@ddeco.si</span>
+                            </a>
+                        </div>
                         <h2>Pošljite nam <span>sporočilo</span></h2>
                         <p class="contact-cta-text"><strong>Stopite v stik z nami še danes.</strong></p>
                     </div>
@@ -138,7 +187,11 @@
 
     <footer role="contentinfo">
         <div class="container footer-content">
-            <a href="/" class="footer-logo" aria-label="ddeco.si domača stran">ddeco<span>.si</span></a>
+            <a href="/" class="footer-logo" aria-label="ddeco.si domača stran">
+                <img src="/img/logo.jpg" alt="ddeco.si logo" class="logo-img">
+                <span class="logo-text">ddeco<span>.si</span></span>
+            </a>
+            <p><a href="mailto:info@ddeco.si" class="footer-email">info@ddeco.si</a></p>
             <p>&copy; 2025 ddeco.si. Vse pravice pridržane.</p>
         </div>
     </footer>

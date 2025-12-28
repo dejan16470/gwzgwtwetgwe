@@ -76,16 +76,115 @@
         ]
     }
     </script>
-  <script type="module" crossorigin src="/assets/main-B4O73D4S.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-BlJuhkSR.css">
+
+    <!-- Structured Data - ItemList of Services -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Digitalne storitve ddeco.si",
+        "description": "Ponujamo celovite digitalne storitve za rast vašega podjetja",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                    "@type": "Service",
+                    "name": "Izdelava spletnih strani",
+                    "description": "Profesionalne spletne strani, ki so hitre, odzivne in optimizirane za iskalnike. Zasnovane z mislijo na uporabniško izkušnjo (UX/UI) in konverzije.",
+                    "provider": {"@type": "Organization", "name": "ddeco.si"},
+                    "areaServed": {"@type": "Country", "name": "Slovenia"},
+                    "serviceOutput": "Professional responsive website"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                    "@type": "Service",
+                    "name": "Izdelava spletnih trgovin",
+                    "description": "Spletne trgovine, ki prodajajo. Optimiziramo nakupni proces, uporabniško izkušnjo in avtomatizacijo naročil.",
+                    "provider": {"@type": "Organization", "name": "ddeco.si"},
+                    "areaServed": {"@type": "Country", "name": "Slovenia"},
+                    "serviceOutput": "E-commerce platform"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                    "@type": "Service",
+                    "name": "Razvoj aplikacij po meri",
+                    "description": "Custom aplikacije, prilagojene vašim poslovnim procesom. Od internih orodij do naprednih spletnih in SaaS aplikacij.",
+                    "provider": {"@type": "Organization", "name": "ddeco.si"},
+                    "areaServed": {"@type": "Country", "name": "Slovenia"},
+                    "serviceOutput": "Custom application"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                    "@type": "Service",
+                    "name": "Avtomatizacija poslovanja",
+                    "description": "Optimizacija procesov, zmanjšanje napak in prihranek časa. Povezovanje marketinga, prodaje, CRM in drugih sistemov.",
+                    "provider": {"@type": "Organization", "name": "ddeco.si"},
+                    "areaServed": {"@type": "Country", "name": "Slovenia"},
+                    "serviceOutput": "Automated business workflows"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                    "@type": "Service",
+                    "name": "Avtomatizacija družbenih omrežij",
+                    "description": "Avtomatizirano upravljanje družbenih omrežij – od objavljanja vsebin do zajema leadov. Aktivna prisotnost 24/7.",
+                    "provider": {"@type": "Organization", "name": "ddeco.si"},
+                    "areaServed": {"@type": "Country", "name": "Slovenia"},
+                    "serviceOutput": "Social media automation system"
+                }
+            }
+        ]
+    }
+    </script>
+
+    <!-- Structured Data - WebPage with Speakable -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Storitve - ddeco.si Digitalna Agencija",
+        "description": "Ponujamo izdelavo spletnih strani, spletnih trgovin, razvoj aplikacij po meri ter avtomatizacijo poslovanja in marketinga.",
+        "url": "https://ddeco.si/storitve/",
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".page-hero h1", ".page-hero p", ".service-card h3"]
+        },
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "ddeco.si"
+        }
+    }
+    </script>
+  <script type="module" crossorigin src="/assets/main-BqKrmpUX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BOYdcJnS.css">
 </head>
 
 <body>
     <header id="header" role="banner">
         <nav class="container" role="navigation" aria-label="Glavna navigacija">
-            <a href="/" class="logo" aria-label="ddeco.si domača stran">ddeco<span>.si</span></a>
+            <a href="/" class="logo" aria-label="ddeco.si domača stran">
+                <img src="/img/logo.jpg" alt="ddeco.si logo" class="logo-img">
+                <span class="logo-text">ddeco<span>.si</span></span>
+            </a>
             <ul class="nav-links">
+                <button class="mobile-menu-close" id="mobile-close" aria-label="Zapri meni">
+                    <span>&times;</span>
+                </button>
+                <li><a href="/">Domov</a></li>
                 <li><a href="/storitve/" class="active">Storitve</a></li>
+                <li><a href="/blog/">Blog</a></li>
                 <li><a href="/faq/">FAQ</a></li>
                 <li><a href="/kontakt/" class="btn-primary">Kontakt</a></li>
             </ul>
@@ -184,7 +283,11 @@
 
     <footer role="contentinfo">
         <div class="container footer-content">
-            <a href="/" class="footer-logo" aria-label="ddeco.si domača stran">ddeco<span>.si</span></a>
+            <a href="/" class="footer-logo" aria-label="ddeco.si domača stran">
+                <img src="/img/logo.jpg" alt="ddeco.si logo" class="logo-img">
+                <span class="logo-text">ddeco<span>.si</span></span>
+            </a>
+            <p><a href="mailto:info@ddeco.si" class="footer-email">info@ddeco.si</a></p>
             <p>&copy; 2025 ddeco.si. Vse pravice pridržane.</p>
         </div>
     </footer>

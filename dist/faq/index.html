@@ -124,16 +124,43 @@
         ]
     }
     </script>
-  <script type="module" crossorigin src="/assets/main-B4O73D4S.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-BlJuhkSR.css">
+
+    <!-- Structured Data - WebPage with Speakable -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "FAQ - Pogosta vprašanja | ddeco.si",
+        "description": "Odgovori na najpogostejša vprašanja o izdelavi spletnih strani, spletnih trgovin, aplikacij po meri in avtomatizaciji poslovanja.",
+        "url": "https://ddeco.si/faq/",
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".page-hero h1", ".page-hero p", ".faq-question", ".faq-answer p"]
+        },
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "ddeco.si"
+        }
+    }
+    </script>
+  <script type="module" crossorigin src="/assets/main-BqKrmpUX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BOYdcJnS.css">
 </head>
 
 <body>
     <header id="header" role="banner">
         <nav class="container" role="navigation" aria-label="Glavna navigacija">
-            <a href="/" class="logo" aria-label="ddeco.si domača stran">ddeco<span>.si</span></a>
+            <a href="/" class="logo" aria-label="ddeco.si domača stran">
+                <img src="/img/logo.jpg" alt="ddeco.si logo" class="logo-img">
+                <span class="logo-text">ddeco<span>.si</span></span>
+            </a>
             <ul class="nav-links">
+                <button class="mobile-menu-close" id="mobile-close" aria-label="Zapri meni">
+                    <span>&times;</span>
+                </button>
+                <li><a href="/">Domov</a></li>
                 <li><a href="/storitve/">Storitve</a></li>
+                <li><a href="/blog/">Blog</a></li>
                 <li><a href="/faq/" class="active">FAQ</a></li>
                 <li><a href="/kontakt/" class="btn-primary">Kontakt</a></li>
             </ul>
@@ -223,7 +250,11 @@
 
     <footer role="contentinfo">
         <div class="container footer-content">
-            <a href="/" class="footer-logo" aria-label="ddeco.si domača stran">ddeco<span>.si</span></a>
+            <a href="/" class="footer-logo" aria-label="ddeco.si domača stran">
+                <img src="/img/logo.jpg" alt="ddeco.si logo" class="logo-img">
+                <span class="logo-text">ddeco<span>.si</span></span>
+            </a>
+            <p><a href="mailto:info@ddeco.si" class="footer-email">info@ddeco.si</a></p>
             <p>&copy; 2025 ddeco.si. Vse pravice pridržane.</p>
         </div>
     </footer>

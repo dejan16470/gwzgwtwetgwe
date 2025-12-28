@@ -60,27 +60,98 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": "ProfessionalService",
         "name": "ddeco.si",
-        "alternateName": "ddeco",
+        "alternateName": "ddeco digitalna agencija",
         "url": "https://ddeco.si",
         "logo": "https://ddeco.si/logo.png",
-        "description": "Digitalna agencija za izdelavo spletnih strani, spletnih trgovin, aplikacij po meri in avtomatizacijo poslovanja.",
+        "image": "https://ddeco.si/og-image.jpg",
+        "description": "Digitalna agencija za izdelavo spletnih strani, spletnih trgovin, aplikacij po meri in avtomatizacijo poslovanja. Pomagamo slovenskim podjetjem rasti v digitalnem svetu.",
+        "priceRange": "€€",
         "address": {
             "@type": "PostalAddress",
-            "addressCountry": "SI"
+            "addressCountry": "SI",
+            "addressLocality": "Slovenija"
         },
-        "sameAs": [],
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "46.0569",
+            "longitude": "14.5058"
+        },
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "17:00"
+        },
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "customer service",
-            "availableLanguage": ["Slovenian", "English"]
+            "availableLanguage": ["Slovenian", "English"],
+            "areaServed": {
+                "@type": "Country",
+                "name": "Slovenia"
+            }
         },
         "areaServed": {
             "@type": "Country",
             "name": "Slovenia"
         },
-        "serviceType": ["Web Development", "E-commerce", "Custom Applications", "Business Automation", "Social Media Automation"]
+        "knowsAbout": [
+            "Web Development",
+            "E-commerce Development", 
+            "Custom Application Development",
+            "Business Process Automation",
+            "Social Media Automation",
+            "SEO Optimization",
+            "Digital Marketing"
+        ],
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Digitalne storitve",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Izdelava spletnih strani",
+                        "description": "Moderni, hitri in odzivni dizajni, ki privabljajo stranke."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Spletne trgovine",
+                        "description": "Prodajno usmerjene e-commerce trgovine za maksimalno rast."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Aplikacije po meri",
+                        "description": "Unikatne aplikacije, prilagojene vašim specifičnim potrebam."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Avtomatizacija poslovanja",
+                        "description": "Optimizirajte procese in prihranite čas z avtomatiziranimi poteki dela."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Social Media Avtomatizacija",
+                        "description": "Povečajte svojo prisotnost na omrežjih brez nepotrebnega truda."
+                    }
+                }
+            ]
+        }
     }
     </script>
 
@@ -302,16 +373,23 @@
         ]
     }
     </script>
-  <script type="module" crossorigin src="/assets/main-B4O73D4S.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-BlJuhkSR.css">
+  <script type="module" crossorigin src="/assets/main-BqKrmpUX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BOYdcJnS.css">
 </head>
 
 <body>
     <header id="header" role="banner">
         <nav class="container" role="navigation" aria-label="Glavna navigacija">
-            <a href="/" class="logo" aria-label="ddeco.si domača stran">ddeco<span>.si</span></a>
+            <a href="/" class="logo" aria-label="ddeco.si domača stran">
+                <img src="/img/logo.jpg" alt="ddeco.si logo" class="logo-img">
+                <span class="logo-text">ddeco<span>.si</span></span>
+            </a>
             <ul class="nav-links">
+                <button class="mobile-menu-close" id="mobile-close" aria-label="Zapri meni">
+                    <span>&times;</span>
+                </button>
                 <li><a href="/storitve/">Storitve</a></li>
+                <li><a href="/blog/">Blog</a></li>
                 <li><a href="/faq/">FAQ</a></li>
                 <li><a href="/kontakt/" class="btn-primary">Kontakt</a></li>
             </ul>
@@ -441,6 +519,56 @@
             </div>
         </section>
 
+        <section id="statistika" class="sources-section container" aria-labelledby="stats-heading">
+            <div class="section-title">
+                <h2 id="stats-heading">Zakaj je digitalna prisotnost <span>tako pomembna?</span></h2>
+                <p>Številke ne lažejo – sodobna podjetja potrebujejo močno digitalno prisotnost za uspeh.</p>
+            </div>
+            <div class="stats-grid" role="list">
+                <article class="stat-card glass-card reveal" role="listitem">
+                    <div class="stat-number">75%</div>
+                    <h3 class="stat-label">Uporabnikov ocenjuje verodostojnost</h3>
+                    <p class="stat-description">Raziskave kažejo, da <strong>75% uporabnikov presoja verodostojnost
+                            podjetja</strong> na podlagi dizajna spletne strani.</p>
+                    <a href="https://credibility.stanford.edu/guidelines/" class="stat-source" target="_blank"
+                        rel="noopener">
+                        <cite>Stanford Web Credibility Research</cite>
+                    </a>
+                </article>
+                <article class="stat-card glass-card reveal" role="listitem">
+                    <div class="stat-number">30%</div>
+                    <h3 class="stat-label">Povečanje produktivnosti</h3>
+                    <p class="stat-description">Podjetja, ki implementirajo <strong>avtomatizacijo poslovnih
+                            procesov</strong>, dosežejo do 30% povečanje produktivnosti.</p>
+                    <a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-future-of-work-after-covid-19"
+                        class="stat-source" target="_blank" rel="noopener">
+                        <cite>McKinsey Digital</cite>
+                    </a>
+                </article>
+                <article class="stat-card glass-card reveal" role="listitem">
+                    <div class="stat-number">61%</div>
+                    <h3 class="stat-label">Mobilnih obiskov odide</h3>
+                    <p class="stat-description"><strong>61% mobilnih uporabnikov</strong> bo zapustilo spletno stran, če
+                        ni optimizirana za mobilne naprave.</p>
+                    <a href="https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-site-design-guide/"
+                        class="stat-source" target="_blank" rel="noopener">
+                        <cite>Google Think Insights</cite>
+                    </a>
+                </article>
+            </div>
+            <div class="sources-list">
+                <h4>Viri:</h4>
+                <ol>
+                    <li><a href="https://credibility.stanford.edu/guidelines/" target="_blank" rel="noopener">Stanford
+                            Web Credibility Research – Guidelines for Web Credibility (2002)</a></li>
+                    <li><a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights" target="_blank"
+                            rel="noopener">McKinsey & Company – Digital Transformation & Automation Research</a></li>
+                    <li><a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Google Think Insights
+                            – Consumer Behavior Studies</a></li>
+                </ol>
+            </div>
+        </section>
+
         <section id="faq" class="faq-section container">
             <div class="section-title">
                 <h2>Pogosta <span>vprašanja</span></h2>
@@ -538,7 +666,11 @@
 
     <footer role="contentinfo">
         <div class="container footer-content">
-            <a href="/" class="footer-logo" aria-label="ddeco.si domača stran">ddeco<span>.si</span></a>
+            <a href="/" class="footer-logo" aria-label="ddeco.si domača stran">
+                <img src="/img/logo.jpg" alt="ddeco.si logo" class="logo-img">
+                <span class="logo-text">ddeco<span>.si</span></span>
+            </a>
+            <p><a href="mailto:info@ddeco.si" class="footer-email">info@ddeco.si</a></p>
             <p>&copy; 2025 ddeco.si. Vse pravice pridržane.</p>
         </div>
     </footer>
