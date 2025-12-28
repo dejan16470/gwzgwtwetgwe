@@ -144,8 +144,48 @@ header.nav-active .mobile-menu-toggle span:nth-child(3) {
     transform: translateY(-6px) rotate(-45deg);
 }
 
+/* Mobile Menu Close Button */
+.mobile-menu-close {
+    display: none;
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 3rem;
+    cursor: pointer;
+    transition: var(--transition);
+    line-height: 1;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    z-index: 1000;
+}
+
+.mobile-menu-close span {
+    display: block;
+    transform: rotate(0deg);
+    transition: var(--transition);
+}
+
+.mobile-menu-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(90deg);
+}
+
+.mobile-menu-close:hover span {
+    color: var(--primary);
+}
+
 @media (max-width: 768px) {
     .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .mobile-menu-close {
         display: flex;
     }
 }
@@ -575,6 +615,54 @@ header.nav-active .mobile-menu-toggle span:nth-child(3) {
     color: var(--text-dim);
 }
 
+/* Contact Info Section */
+.contact-info {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.contact-label {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.contact-email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: rgba(88, 81, 219, 0.1);
+    border: 1px solid rgba(88, 81, 219, 0.3);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 1.1rem;
+}
+
+.contact-email-link:hover {
+    background: rgba(88, 81, 219, 0.2);
+    border-color: rgba(88, 81, 219, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(88, 81, 219, 0.3);
+}
+
+.email-icon {
+    font-size: 1.5rem;
+}
+
+.email-text {
+    background: var(--grad-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+}
+
 .contact-form {
     display: grid;
     gap: 1.5rem;
@@ -648,6 +736,21 @@ footer {
 .footer-content p {
     color: var(--text-dim);
     font-size: 0.9rem;
+}
+
+/* Footer Email Link */
+.footer-email {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.footer-email:hover {
+    background: var(--grad-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 /* Mobile Adjustments */
@@ -1215,5 +1318,86 @@ footer {
 
     .sources-list {
         padding: 1.5rem;
+    }
+}
+
+/* Blog Index Styles */
+.blog-grid-section {
+    padding: 8rem 0 6rem;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.blog-card-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.blog-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.blog-category {
+    padding: 0.3rem 0.8rem;
+    background: rgba(88, 81, 219, 0.15);
+    border: 1px solid rgba(88, 81, 219, 0.3);
+    border-radius: 20px;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.blog-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+    color: var(--text-main);
+}
+
+.blog-card p {
+    color: var(--text-dim);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.blog-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.blog-more-link:hover {
+    gap: 0.8rem;
+    color: var(--secondary);
+}
+
+@media (max-width: 768px) {
+    .blog-grid {
+        grid-template-columns: 1fr;
     }
 }

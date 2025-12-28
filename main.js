@@ -102,6 +102,7 @@ if (contactForm) {
 
 // Mobile Menu Toggle (Simplified)
 const mobileToggle = document.getElementById('mobile-toggle');
+const mobileClose = document.getElementById('mobile-close');
 const navLinks = document.querySelector('.nav-links');
 
 if (mobileToggle) {
@@ -112,6 +113,15 @@ if (mobileToggle) {
 
         // Prevent scroll when menu is open
         document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+}
+
+// Mobile Menu Close Button
+if (mobileClose) {
+    mobileClose.addEventListener('click', () => {
+        header.classList.remove('nav-active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
     });
 }
 
