@@ -208,6 +208,45 @@ header.nav-active .mobile-menu-toggle span:nth-child(3) {
     color: var(--white);
 }
 
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-right: 0.5rem;
+}
+
+.lang-switcher a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.lang-switcher a:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.lang-switcher a.active {
+    color: var(--primary);
+    background: rgba(131, 58, 180, 0.1);
+}
+
+.lang-switcher span {
+    opacity: 0.3;
+}
+
+@media (max-width: 768px) {
+    .lang-switcher {
+        margin: 1rem 0;
+        font-size: 1.2rem;
+    }
+}
+
 /* Hero Section */
 .hero-section {
     position: relative;
@@ -1399,5 +1438,54 @@ footer {
 @media (max-width: 768px) {
     .blog-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Scroll to Top Button */
+#scroll-to-top {
+    position: fixed;
+    bottom: 6.5rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    background: var(--grad-neon);
+    border: none;
+    border-radius: 50%;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(88, 81, 219, 0.3);
+}
+
+#scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#scroll-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(88, 81, 219, 0.5);
+}
+
+#scroll-to-top:active {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    #scroll-to-top {
+        bottom: 5.5rem;
+        right: 1.5rem;
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
     }
 }

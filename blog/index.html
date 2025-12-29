@@ -49,11 +49,16 @@
                 <button class="mobile-menu-close" id="mobile-close" aria-label="Zapri meni">
                     <span>&times;</span>
                 </button>
-                <li><a href="/">Domov</a></li>
-                <li><a href="/storitve/">Storitve</a></li>
-                <li><a href="/blog/" class="active">Blog</a></li>
-                <li><a href="/faq/">FAQ</a></li>
-                <li><a href="/kontakt/" class="btn-primary">Kontakt</a></li>
+                <li><a href="/" data-i18n="nav_home">Domov</a></li>
+                <li><a href="/storitve/" data-i18n="nav_services">Storitve</a></li>
+                <li><a href="/blog/" class="active" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/faq/" data-i18n="nav_faq">FAQ</a></li>
+                <li class="lang-switcher">
+                    <a href="/blog/" class="active">SL</a>
+                    <span>|</span>
+                    <a href="/en/blog/">EN</a>
+                </li>
+                <li><a href="/kontakt/" class="btn-primary" data-i18n="nav_contact">Kontakt</a></li>
             </ul>
             <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Odpri meni" aria-expanded="false">
                 <span></span>
@@ -67,8 +72,8 @@
         <section class="blog-grid-section">
             <div class="container">
                 <div class="section-header">
-                    <h1 class="hero-title">Blog & <span>Novosti</span></h1>
-                    <p class="hero-subtitle">Nasveti za vašo digitalno rast</p>
+                    <h1 class="hero-title" data-i18n="blog_page_hero_title">Blog & <span>Novosti</span></h1>
+                    <p class="hero-subtitle" data-i18n="blog_subtitle">Nasveti za vašo digitalno rast</p>
                 </div>
 
                 <div class="blog-grid">
@@ -76,14 +81,16 @@
                     <article class="glass-card blog-card">
                         <div class="blog-card-content">
                             <div class="blog-card-meta">
-                                <span class="blog-category">Avtomatizacija</span>
+                                <span class="blog-category" data-i18n="blog_cat_automation">Avtomatizacija</span>
                                 <span>📅 24. dec 2025</span>
                             </div>
-                            <h3>Avtomatizacija Poslovanja za Mala Podjetja: Celoten Vodnik</h3>
-                            <p>Odkrijte, kako lahko vaše malo podjetje z avtomatizacijo prihrani 10+ ur tedensko in
+                            <h3 data-i18n="blog_p1_title">Avtomatizacija Poslovanja za Mala Podjetja: Celoten Vodnik
+                            </h3>
+                            <p data-i18n="blog_p1_desc">Odkrijte, kako lahko vaše malo podjetje z avtomatizacijo
+                                prihrani 10+ ur tedensko in
                                 zmanjša napake.</p>
-                            <a href="/blog/avtomatizacija-poslovanja-za-mala-podjetja.html"
-                                class="blog-more-link">Preberi več →</a>
+                            <a href="/blog/avtomatizacija-poslovanja-za-mala-podjetja.html" class="blog-more-link"
+                                data-i18n="blog_read_more">Preberi več →</a>
                         </div>
                     </article>
 
@@ -91,14 +98,16 @@
                     <article class="glass-card blog-card">
                         <div class="blog-card-content">
                             <div class="blog-card-meta">
-                                <span class="blog-category">Marketing</span>
+                                <span class="blog-category" data-i18n="blog_cat_marketing">Marketing</span>
                                 <span>📅 28. dec 2025</span>
                             </div>
-                            <h3>Zakaj Mala Podjetja Potrebujejo Profesionalno Spletno Stran</h3>
-                            <p>V digitalni dobi leta 2025 spletna stran ni več vprašanje izbire, temveč nuja za zaupanje
+                            <h3 data-i18n="blog_p2_title">Zakaj Mala Podjetja Potrebujejo Profesionalno Spletno Stran
+                            </h3>
+                            <p data-i18n="blog_p2_desc">V digitalni dobi leta 2025 spletna stran ni več vprašanje
+                                izbire, temveč nuja za zaupanje
                                 strank.</p>
                             <a href="/blog/zakaj-mala-podjetja-potrebujejo-profesionalno-spletno-stran.html"
-                                class="blog-more-link">Preberi več →</a>
+                                class="blog-more-link" data-i18n="blog_read_more">Preberi več →</a>
                         </div>
                     </article>
                 </div>
@@ -113,9 +122,14 @@
                 <span class="logo-text">ddeco<span>.si</span></span>
             </a>
             <p><a href="mailto:info@ddeco.si" class="footer-email">info@ddeco.si</a></p>
-            <p>&copy; 2025 ddeco.si. Vse pravice pridržane.</p>
+            <p>&copy; 2025 ddeco.si. <span data-i18n="footer_rights">Vse pravice pridržane.</span></p>
         </div>
     </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" aria-label="Pomakni se na vrh">
+        ↑
+    </button>
 
     <script src="/main.js" type="module"></script>
 </body>

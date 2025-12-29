@@ -162,11 +162,16 @@
                 <button class="mobile-menu-close" id="mobile-close" aria-label="Zapri meni">
                     <span>&times;</span>
                 </button>
-                <li><a href="/">Domov</a></li>
-                <li><a href="/storitve/">Storitve</a></li>
-                <li><a href="/blog/">Blog</a></li>
-                <li><a href="/faq/" class="active">FAQ</a></li>
-                <li><a href="/kontakt/" class="btn-primary">Kontakt</a></li>
+                <li><a href="/" data-i18n="nav_home">Domov</a></li>
+                <li><a href="/storitve/" data-i18n="nav_services">Storitve</a></li>
+                <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/faq/" class="active" data-i18n="nav_faq">FAQ</a></li>
+                <li class="lang-switcher">
+                    <a href="/faq/" class="active">SL</a>
+                    <span>|</span>
+                    <a href="/en/faq/">EN</a>
+                </li>
+                <li><a href="/kontakt/" class="btn-primary" data-i18n="nav_contact">Kontakt</a></li>
             </ul>
             <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Odpri meni" aria-expanded="false">
                 <span></span>
@@ -179,8 +184,8 @@
     <main>
         <section class="page-hero">
             <div class="container">
-                <h1>Pogosta <span>vprašanja</span></h1>
-                <p>Odgovori na najpogostejša vprašanja o naših storitvah.</p>
+                <h1 data-i18n="faq_page_hero_title">Pogosta <span>vprašanja</span></h1>
+                <p data-i18n="faq_subtitle">Odgovori na najpogostejša vprašanja o naših storitvah.</p>
             </div>
         </section>
 
@@ -188,55 +193,61 @@
             <div class="faq-grid">
                 <details class="faq-item glass-card reveal">
                     <summary>
-                        <span class="faq-question">Kaj so spletne strani, ki prodajajo?</span>
+                        <span class="faq-question" data-i18n="faq_q1">Kaj so spletne strani, ki prodajajo?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </summary>
                     <div class="faq-answer">
-                        <p>Spletne strani, ki prodajajo, so profesionalno zasnovane strani, optimizirane za pretvorbo
+                        <p data-i18n="faq_a1">Spletne strani, ki prodajajo, so profesionalno zasnovane strani,
+                            optimizirane za pretvorbo
                             obiskovalcev v stranke. Vključujejo hiter odzivni dizajn, SEO optimizacijo in jasne pozive k
                             akciji, ki povečajo vaše prihodke 24/7.</p>
                     </div>
                 </details>
                 <details class="faq-item glass-card reveal">
                     <summary>
-                        <span class="faq-question">Koliko časa traja izdelava spletne strani?</span>
+                        <span class="faq-question" data-i18n="faq_q2">Koliko časa traja izdelava spletne strani?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </summary>
                     <div class="faq-answer">
-                        <p>Tipična izdelava spletne strani traja 2-4 tedne, odvisno od kompleksnosti projekta. Spletne
+                        <p data-i18n="faq_a2">Tipična izdelava spletne strani traja 2-4 tedne, odvisno od kompleksnosti
+                            projekta. Spletne
                             trgovine in aplikacije po meri lahko trajajo 4-8 tednov. Brezplačen posvet vam pomaga
                             določiti natančen časovni okvir.</p>
                     </div>
                 </details>
                 <details class="faq-item glass-card reveal">
                     <summary>
-                        <span class="faq-question">Kaj vključuje avtomatizacija poslovanja?</span>
+                        <span class="faq-question" data-i18n="faq_q3">Kaj vključuje avtomatizacija poslovanja?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </summary>
                     <div class="faq-answer">
-                        <p>Avtomatizacija poslovanja vključuje avtomatizirano e-pošto, fakturiranje, CRM integracije,
+                        <p data-i18n="faq_a3">Avtomatizacija poslovanja vključuje avtomatizirano e-pošto, fakturiranje,
+                            CRM integracije,
                             obveščanje strank in druge ponavljajoče naloge. Prihranite 10+ ur tedensko in zmanjšate
                             človeške napake.</p>
                     </div>
                 </details>
                 <details class="faq-item glass-card reveal">
                     <summary>
-                        <span class="faq-question">Zakaj potrebujem profesionalno spletno stran?</span>
+                        <span class="faq-question" data-i18n="faq_q4">Zakaj potrebujem profesionalno spletno
+                            stran?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </summary>
                     <div class="faq-answer">
-                        <p>Profesionalna spletna stran gradi zaupanje, izboljša vidnost na Googlu in pretvori
+                        <p data-i18n="faq_a4">Profesionalna spletna stran gradi zaupanje, izboljša vidnost na Googlu in
+                            pretvori
                             obiskovalce v stranke. V digitalni dobi je vaša spletna stran prvi vtis - naredite ga
                             nepozabnega.</p>
                     </div>
                 </details>
                 <details class="faq-item glass-card reveal">
                     <summary>
-                        <span class="faq-question">Ali ponujate podporo po lansiranju?</span>
+                        <span class="faq-question" data-i18n="faq_q5">Ali ponujate podporo po lansiranju?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </summary>
                     <div class="faq-answer">
-                        <p>Da, ponujamo stalno podporo, vzdrževanje in optimizacijo po lansiranju. Vaša spletna stran
+                        <p data-i18n="faq_a5">Da, ponujamo stalno podporo, vzdrževanje in optimizacijo po lansiranju.
+                            Vaša spletna stran
                             ostane varna, hitra in posodobljena s kontinuirano skrbjo naše ekipe.</p>
                     </div>
                 </details>
@@ -245,9 +256,10 @@
 
         <section class="cta-section container">
             <div class="glass-card cta-wrapper">
-                <h2>Imate še <span>vprašanja?</span></h2>
-                <p>Kontaktirajte nas za brezplačen posvet in odgovorili vam bomo na vsa vaša vprašanja.</p>
-                <a href="/kontakt/" class="btn-primary">Brezplačen posvet →</a>
+                <h2 data-i18n="faq_cta_title">Imate še <span>vprašanja?</span></h2>
+                <p data-i18n="faq_cta_desc">Kontaktirajte nas za brezplačen posvet in odgovorili vam bomo na vsa vaša
+                    vprašanja.</p>
+                <a href="/kontakt/" class="btn-primary" data-i18n="hero_btn_consult">Brezplačen posvet →</a>
             </div>
         </section>
     </main>
@@ -259,15 +271,20 @@
                 <span class="logo-text">ddeco<span>.si</span></span>
             </a>
             <p><a href="mailto:info@ddeco.si" class="footer-email">info@ddeco.si</a></p>
-            <p>&copy; 2025 ddeco.si. Vse pravice pridržane.</p>
+            <p>&copy; 2025 ddeco.si. <span data-i18n="footer_rights">Vse pravice pridržane.</span></p>
         </div>
     </footer>
 
     <!-- Floating CTA Button -->
     <a href="/kontakt/" class="floating-cta" id="floating-cta" aria-label="Brezplačen posvet">
         <span class="floating-cta-icon">💬</span>
-        <span class="floating-cta-text">Brezplačen posvet</span>
+        <span class="floating-cta-text" data-i18n="floating_cta_text">Brezplačen posvet</span>
     </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" aria-label="Pomakni se na vrh">
+        ↑
+    </button>
 
     <script src="/main.js" type="module"></script>
 </body>

@@ -1,5 +1,47 @@
+// Localization Logic
+import locales from './locales.json';
+
+const getLang = () => document.documentElement.lang || 'sl';
+
+const translatePage = () => {
+    const lang = getLang();
+    const translations = locales[lang];
+    if (!translations) return;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[key]) {
+            if (el.hasAttribute('placeholder')) {
+                el.placeholder = translations[key];
+            } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.value = translations[key];
+            } else {
+                el.innerHTML = translations[key];
+            }
+        }
+    });
+
+    // Handle language-specific links
+    document.querySelectorAll('a[href]').forEach(link => {
+        if (link.closest('.lang-switcher')) return; // Skip language switcher
+
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('/') && !href.startsWith('/en/') && lang === 'en') {
+            if (href === '/') {
+                link.setAttribute('href', '/en/');
+            } else if (!href.includes('.') && !href.startsWith('/img/') && !href.startsWith('#')) {
+                link.setAttribute('href', '/en' + href);
+            }
+        }
+    });
+};
+
+// Initialize translation
+document.addEventListener('DOMContentLoaded', translatePage);
+
 // Header scroll effect & Floating CTA visibility
 const header = document.getElementById('header');
+
 const floatingCta = document.getElementById('floating-cta');
 const contactSection = document.getElementById('kontakt');
 
@@ -222,5 +264,27 @@ if (exitPopupForm) {
                 input.value = '';
             }, 2000);
         }, 1000);
+    });
+}
+
+// Scroll to Top Button
+const scrollToTopBtn = document.getElementById('scroll-to-top');
+
+if (scrollToTopBtn) {
+    // Show/hide button based on scroll position
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            scrollToTopBtn.classList.add('visible');
+        } else {
+            scrollToTopBtn.classList.remove('visible');
+        }
+    });
+
+    // Scroll to top when clicked
+    scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     });
 }

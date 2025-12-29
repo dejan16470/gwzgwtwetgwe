@@ -129,11 +129,16 @@
                 <button class="mobile-menu-close" id="mobile-close" aria-label="Zapri meni">
                     <span>&times;</span>
                 </button>
-                <li><a href="/">Domov</a></li>
-                <li><a href="/storitve/">Storitve</a></li>
-                <li><a href="/blog/">Blog</a></li>
-                <li><a href="/faq/">FAQ</a></li>
-                <li><a href="/kontakt/" class="btn-primary active">Kontakt</a></li>
+                <li><a href="/" data-i18n="nav_home">Domov</a></li>
+                <li><a href="/storitve/" data-i18n="nav_services">Storitve</a></li>
+                <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/faq/" data-i18n="nav_faq">FAQ</a></li>
+                <li class="lang-switcher">
+                    <a href="/kontakt/" class="active">SL</a>
+                    <span>|</span>
+                    <a href="/en/kontakt/">EN</a>
+                </li>
+                <li><a href="/kontakt/" class="btn-primary active" data-i18n="nav_contact">Kontakt</a></li>
             </ul>
             <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Odpri meni" aria-expanded="false">
                 <span></span>
@@ -146,8 +151,10 @@
     <main>
         <section class="page-hero">
             <div class="container">
-                <h1>Pripravljeni na <span>digitalno rast?</span></h1>
-                <p>Kontaktirajte nas in skupaj bomo ustvarili digitalno rešitev, ki bo avtomatizirala
+                <h1 data-i18n="contact_title_part1">Pripravljeni na <span data-i18n="contact_title_span">digitalno
+                        rast?</span></h1>
+                <p data-i18n="contact_description">Kontaktirajte nas in skupaj bomo ustvarili digitalno rešitev, ki bo
+                    avtomatizirala
                     vaše procese, povečala prodajo in okrepila vašo spletno prisotnost.</p>
             </div>
         </section>
@@ -157,32 +164,34 @@
                 <div class="glass-card contact-wrapper">
                     <div class="contact-header">
                         <div class="contact-info">
-                            <p class="contact-label">Kontaktirajte nas:</p>
+                            <p class="contact-label" data-i18n="contact_label">Kontaktirajte nas:</p>
                             <a href="mailto:info@ddeco.si" class="contact-email-link">
                                 <span class="email-icon">✉️</span>
                                 <span class="email-text">info@ddeco.si</span>
                             </a>
                         </div>
-                        <h2>Pošljite nam <span>sporočilo</span></h2>
-                        <p class="contact-cta-text"><strong>Stopite v stik z nami še danes.</strong></p>
+                        <h2 data-i18n="contact_form_title">Pošljite nam <span>sporočilo</span></h2>
+                        <p class="contact-cta-text"><strong data-i18n="contact_cta">Stopite v stik z nami še
+                                danes.</strong></p>
                     </div>
                     <form id="contact-form" class="contact-form" aria-label="Kontaktni obrazec">
                         <div class="form-group">
-                            <label for="name" class="sr-only">Vaše ime</label>
-                            <input type="text" id="name" name="name" placeholder="Vaše ime" required
-                                autocomplete="name">
+                            <label for="name" class="sr-only" data-i18n="form_name">Vaše ime</label>
+                            <input type="text" id="name" name="name" placeholder="Vaše ime" required autocomplete="name"
+                                data-i18n="form_name">
                         </div>
                         <div class="form-group">
-                            <label for="email" class="sr-only">Vaš e-naslov</label>
+                            <label for="email" class="sr-only" data-i18n="form_email">Vaš e-naslov</label>
                             <input type="email" id="email" name="email" placeholder="Vaš e-naslov" required
-                                autocomplete="email">
+                                autocomplete="email" data-i18n="form_email">
                         </div>
                         <div class="form-group">
-                            <label for="message" class="sr-only">Vaše sporočilo</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Vaše sporočilo"
-                                required></textarea>
+                            <label for="message" class="sr-only" data-i18n="form_message">Vaše sporoclilo</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Vaše sporočilo" required
+                                data-i18n="form_message"></textarea>
                         </div>
-                        <button type="submit" class="btn-primary full-width">Zahtevaj brezplačen posvet →</button>
+                        <button type="submit" class="btn-primary full-width" data-i18n="form_submit">Zahtevaj brezplačen
+                            posvet →</button>
                     </form>
                 </div>
             </div>
@@ -196,9 +205,14 @@
                 <span class="logo-text">ddeco<span>.si</span></span>
             </a>
             <p><a href="mailto:info@ddeco.si" class="footer-email">info@ddeco.si</a></p>
-            <p>&copy; 2025 ddeco.si. Vse pravice pridržane.</p>
+            <p>&copy; 2025 ddeco.si. <span data-i18n="footer_rights">Vse pravice pridržane.</span></p>
         </div>
     </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" aria-label="Pomakni se na vrh">
+        ↑
+    </button>
 
     <script src="/main.js" type="module"></script>
 </body>
