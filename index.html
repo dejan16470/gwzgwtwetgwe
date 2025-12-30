@@ -29,6 +29,9 @@
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://ddeco.si/">
+    <link rel="alternate" hreflang="sl" href="https://ddeco.si/">
+    <link rel="alternate" hreflang="en" href="https://ddeco.si/en/">
+    <link rel="alternate" hreflang="x-default" href="https://ddeco.si/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -53,6 +56,7 @@
     <meta name="msapplication-TileColor" content="#6366f1">
 
     <!-- Stylesheets -->
+    <link rel="preload" href="style.css" as="style">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -395,12 +399,16 @@
                 <li><a href="/storitve/" data-i18n="nav_services">Storitve</a></li>
                 <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>
                 <li><a href="/faq/" data-i18n="nav_faq">FAQ</a></li>
-                <li class="lang-switcher">
-                    <a href="/" class="active">SL</a>
-                    <span>|</span>
-                    <a href="/en/">EN</a>
+                <li>
+                    <div class="nav-right-group">
+                        <div class="lang-switcher">
+                            <a href="/" class="active">SL</a>
+                            <span>|</span>
+                            <a href="/en/">EN</a>
+                        </div>
+                        <a href="/kontakt/" class="btn-primary" data-i18n="nav_contact">Kontakt</a>
+                    </div>
                 </li>
-                <li><a href="/kontakt/" class="btn-primary" data-i18n="nav_contact">Kontakt</a></li>
             </ul>
             <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Odpri meni" aria-expanded="false">
                 <span></span>

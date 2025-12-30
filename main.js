@@ -3,6 +3,12 @@ import locales from './locales.json';
 
 const getLang = () => document.documentElement.lang || 'sl';
 
+const getTranslation = (key) => {
+    const lang = getLang();
+    const translations = locales[lang];
+    return translations?.[key] || locales['sl']?.[key] || key;
+};
+
 const translatePage = () => {
     const lang = getLang();
     const translations = locales[lang];
@@ -41,22 +47,21 @@ document.addEventListener('DOMContentLoaded', translatePage);
 
 // Header scroll effect & Floating CTA visibility
 const header = document.getElementById('header');
-
 const floatingCta = document.getElementById('floating-cta');
 const contactSection = document.getElementById('kontakt');
 
 window.addEventListener('scroll', () => {
     // Header scroll effect
-    if (window.scrollY > 50) {
+    if (header && window.scrollY > 50) {
         header.classList.add('scrolled');
-    } else {
+    } else if (header) {
         header.classList.remove('scrolled');
     }
 
     // Show floating CTA after scrolling past hero (300px)
     // Hide when near contact section
     if (floatingCta) {
-        const contactRect = contactSection ? contactSection.getBoundingClientRect() : null;
+        const contactRect = contactSection?.getBoundingClientRect();
         const nearContact = contactRect && contactRect.top < window.innerHeight && contactRect.bottom > 0;
 
         if (window.scrollY > 300 && !nearContact) {
@@ -86,6 +91,9 @@ const revealObserver = new IntersectionObserver((entries) => {
 revealElements.forEach(el => revealObserver.observe(el));
 
 // Form handling with n8n webhook
+// SECURITY NOTE: This webhook URL is publicly visible in client-side code.
+// Consider implementing rate limiting on the server side to prevent abuse.
+// For production, consider using environment variables and a backend proxy.
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
@@ -95,12 +103,12 @@ if (contactForm) {
 
         // Get form data
         const formData = {
-            name: contactForm.querySelector('#name').value,
-            email: contactForm.querySelector('#email').value,
-            message: contactForm.querySelector('#message').value
+            name: contactForm.querySelector('#name')?.value,
+            email: contactForm.querySelector('#email')?.value,
+            message: contactForm.querySelector('#message')?.value
         };
 
-        btn.innerText = 'Pošiljanje...';
+        btn.innerText = getTranslation('form_sending');
         btn.disabled = true;
 
         try {
@@ -115,7 +123,7 @@ if (contactForm) {
 
             if (response.ok) {
                 // Success
-                btn.innerText = '✓ Sporočilo uspešno poslano!';
+                btn.innerText = getTranslation('form_success');
                 btn.style.background = '#00c853';
                 contactForm.reset();
 
@@ -130,7 +138,7 @@ if (contactForm) {
         } catch (error) {
             // Error handling
             console.error('Error:', error);
-            btn.innerText = '✗ Napaka pri pošiljanju';
+            btn.innerText = getTranslation('form_error');
             btn.style.background = '#f44336';
 
             setTimeout(() => {
@@ -147,7 +155,7 @@ const mobileToggle = document.getElementById('mobile-toggle');
 const mobileClose = document.getElementById('mobile-close');
 const navLinks = document.querySelector('.nav-links');
 
-if (mobileToggle) {
+if (mobileToggle && header) {
     mobileToggle.addEventListener('click', () => {
         header.classList.toggle('nav-active');
         const isOpen = header.classList.contains('nav-active');
@@ -159,7 +167,7 @@ if (mobileToggle) {
 }
 
 // Mobile Menu Close Button
-if (mobileClose) {
+if (mobileClose && header && mobileToggle) {
     mobileClose.addEventListener('click', () => {
         header.classList.remove('nav-active');
         mobileToggle.setAttribute('aria-expanded', 'false');
@@ -168,14 +176,16 @@ if (mobileClose) {
 }
 
 // Close menu when clicking links
-const mobileLinks = navLinks.querySelectorAll('a');
-mobileLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        header.classList.remove('nav-active');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+if (navLinks && header && mobileToggle) {
+    const mobileLinks = navLinks.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            header.classList.remove('nav-active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        });
     });
-});
+}
 
 // Exit Intent Popup
 const exitPopup = document.getElementById('exit-popup');
@@ -246,22 +256,30 @@ if (exitPopupForm) {
         e.preventDefault();
         const btn = exitPopupForm.querySelector('button');
         const input = exitPopupForm.querySelector('input');
-        const originalText = btn.innerText;
+        const originalText = btn?.innerText;
 
-        btn.innerText = 'Pošiljanje...';
-        btn.disabled = true;
+        if (btn) {
+            btn.innerText = getTranslation('form_sending');
+            btn.disabled = true;
+        }
 
-        // Simulate submission
+        // Simulate submission (replace with actual API call if needed)
         setTimeout(() => {
-            btn.innerText = '✓ Uspešno poslano!';
-            btn.style.background = '#00c853';
+            if (btn) {
+                btn.innerText = getTranslation('form_success');
+                btn.style.background = '#00c853';
+            }
 
             setTimeout(() => {
                 hideExitPopup();
-                btn.innerText = originalText;
-                btn.style.background = '';
-                btn.disabled = false;
-                input.value = '';
+                if (btn && originalText) {
+                    btn.innerText = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }
+                if (input) {
+                    input.value = '';
+                }
             }, 2000);
         }, 1000);
     });

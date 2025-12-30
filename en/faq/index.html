@@ -34,7 +34,6 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
 
@@ -143,16 +142,23 @@
                 <span class="logo-text">ddeco<span>.si</span></span>
             </a>
             <ul class="nav-links">
-                <li><a href="/" data-i18n="nav_home">Home</a></li>
-                <li><a href="/storitve/" data-i18n="nav_services">Services</a></li>
-                <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>
-                <li><a href="/faq/" class="active" data-i18n="nav_faq">FAQ</a></li>
-                <li class="lang-switcher">
-                    <a href="/faq/">SL</a>
-                    <span>|</span>
-                    <a href="/en/faq/" class="active">EN</a>
+                <button class="mobile-menu-close" id="mobile-close" aria-label="Close menu">
+                    <span>&times;</span>
+                </button>
+                <li><a href="/en/" data-i18n="nav_home">Home</a></li>
+                <li><a href="/en/storitve/" data-i18n="nav_services">Services</a></li>
+                <li><a href="/en/blog/" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/en/faq/" class="active" data-i18n="nav_faq">FAQ</a></li>
+                <li>
+                    <div class="nav-right-group">
+                        <div class="lang-switcher">
+                            <a href="/faq/">SL</a>
+                            <span>|</span>
+                            <a href="/en/faq/" class="active">EN</a>
+                        </div>
+                        <a href="/en/kontakt/" class="btn-primary" data-i18n="nav_contact">Contact</a>
+                    </div>
                 </li>
-                <li><a href="/kontakt/" class="btn-primary" data-i18n="nav_contact">Contact</a></li>
             </ul>
             <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">
                 <span></span>
@@ -199,35 +205,36 @@
 
                 <details class="faq-item glass-card reveal">
                     <summary>
-                        <span class="faq-question" data-i18n="faq_q3">What is the price of a website?</span>
+                        <span class="faq-question" data-i18n="faq_q3">What does business automation include?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </summary>
                     <div class="faq-answer">
-                        <p data-i18n="faq_a3">Each project is unique, so the price is determined based on your specific
-                            needs and requirements. Contact us for a free consultation and a personalized quote.</p>
+                        <p data-i18n="faq_a3">Business automation includes automated emails, invoicing, CRM integrations,
+                            customer notifications, and other repetitive tasks. Save 10+ hours per week and reduce human
+                            errors.</p>
                     </div>
                 </details>
 
                 <details class="faq-item glass-card reveal">
                     <summary>
-                        <span class="faq-question" data-i18n="faq_q4">Is SEO optimization included?</span>
+                        <span class="faq-question" data-i18n="faq_q4">Why do I need a professional website?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </summary>
                     <div class="faq-answer">
-                        <p data-i18n="faq_a4">Yes, all our websites include basic SEO optimization, which ensures better
-                            visibility in search engines like Google from day one.</p>
+                        <p data-i18n="faq_a4">A professional website builds trust, improves Google visibility, and converts
+                            visitors into customers. In the digital age, your website is the first impression - make it
+                            unforgettable.</p>
                     </div>
                 </details>
 
                 <details class="faq-item glass-card reveal">
                     <summary>
-                        <span class="faq-question" data-i18n="faq_q5">What is business automation?</span>
+                        <span class="faq-question" data-i18n="faq_q5">Do you offer support after launch?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </summary>
                     <div class="faq-answer">
-                        <p data-i18n="faq_a5">Business automation involves using technology to perform repetitive tasks,
-                            such as sending emails, managing leads, or syncing data between tools. This saves you time
-                            and reduces human error.</p>
+                        <p data-i18n="faq_a5">Yes, we offer ongoing support, maintenance, and optimization after launch.
+                            Your website remains secure, fast, and up-to-date with continuous care from our team.</p>
                     </div>
                 </details>
             </div>
@@ -238,7 +245,7 @@
                 <h2 data-i18n="faq_cta_title">Still have <span>questions?</span></h2>
                 <p data-i18n="faq_cta_desc">Contact us for a free consultation and we will answer all your questions.
                 </p>
-                <a href="/kontakt/" class="btn-primary" data-i18n="hero_btn_consult">Free Consultation →</a>
+                <a href="/en/kontakt/" class="btn-primary" data-i18n="hero_btn_consult">Free Consultation →</a>
             </div>
         </section>
     </main>
@@ -255,7 +262,7 @@
     </footer>
 
     <!-- Floating CTA Button -->
-    <a href="/kontakt/" class="floating-cta" id="floating-cta" aria-label="Free Consultation">
+    <a href="/en/kontakt/" class="floating-cta" id="floating-cta" aria-label="Free Consultation">
         <span class="floating-cta-icon">💬</span>
         <span class="floating-cta-text" data-i18n="floating_cta_text">Free Consultation</span>
     </a>

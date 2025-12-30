@@ -31,9 +31,30 @@
     <link rel="alternate" hreflang="sl" href="https://ddeco.si/kontakt/">
     <link rel="alternate" hreflang="en" href="https://ddeco.si/en/kontakt/">
 
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ddeco.si/en/kontakt/">
+    <meta property="og:title" content="Contact - Free Consultation | ddeco.si">
+    <meta property="og:description"
+        content="Contact us for a free consultation. Together we will create a digital solution for your growth.">
+    <meta property="og:image" content="https://ddeco.si/og-image.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="ddeco.si">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ddeco.si/en/kontakt/">
+    <meta property="twitter:title" content="Contact - Free Consultation | ddeco.si">
+    <meta property="twitter:description"
+        content="Contact us for a free consultation. Together we will create a digital solution for your growth.">
+    <meta property="twitter:image" content="https://ddeco.si/og-image.jpg">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="msapplication-TileColor" content="#6366f1">
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -108,16 +129,23 @@
                 <span class="logo-text">ddeco<span>.si</span></span>
             </a>
             <ul class="nav-links">
+                <button class="mobile-menu-close" id="mobile-close" aria-label="Close menu">
+                    <span>&times;</span>
+                </button>
                 <li><a href="/" data-i18n="nav_home">Home</a></li>
-                <li><a href="/storitve/" data-i18n="nav_services">Services</a></li>
-                <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>
-                <li><a href="/faq/" data-i18n="nav_faq">FAQ</a></li>
-                <li class="lang-switcher">
-                    <a href="/kontakt/">SL</a>
-                    <span>|</span>
-                    <a href="/en/kontakt/" class="active">EN</a>
+                <li><a href="/en/storitve/" data-i18n="nav_services">Services</a></li>
+                <li><a href="/en/blog/" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/en/faq/" data-i18n="nav_faq">FAQ</a></li>
+                <li>
+                    <div class="nav-right-group">
+                        <div class="lang-switcher">
+                            <a href="/kontakt/">SL</a>
+                            <span>|</span>
+                            <a href="/en/kontakt/" class="active">EN</a>
+                        </div>
+                        <a href="/en/kontakt/" class="btn-primary" data-i18n="nav_contact">Contact</a>
+                    </div>
                 </li>
-                <li><a href="/kontakt/" class="btn-primary active" data-i18n="nav_contact">Contact</a></li>
             </ul>
             <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">
                 <span></span>
@@ -188,7 +216,7 @@
     </footer>
 
     <!-- Floating CTA Button -->
-    <a href="/kontakt/" class="floating-cta" id="floating-cta" aria-label="Free Consultation">
+    <a href="/en/kontakt/" class="floating-cta" id="floating-cta" aria-label="Free Consultation">
         <span class="floating-cta-icon">💬</span>
         <span class="floating-cta-text" data-i18n="floating_cta_text">Free Consultation</span>
     </a>

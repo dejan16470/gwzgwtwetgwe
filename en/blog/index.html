@@ -34,7 +34,6 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
 
@@ -106,16 +105,23 @@
                 <span class="logo-text">ddeco<span>.si</span></span>
             </a>
             <ul class="nav-links">
-                <li><a href="/" data-i18n="nav_home">Home</a></li>
-                <li><a href="/storitve/" data-i18n="nav_services">Services</a></li>
-                <li><a href="/blog/" class="active" data-i18n="nav_blog">Blog</a></li>
-                <li><a href="/faq/" data-i18n="nav_faq">FAQ</a></li>
-                <li class="lang-switcher">
-                    <a href="/blog/">SL</a>
-                    <span>|</span>
-                    <a href="/en/blog/" class="active">EN</a>
+                <button class="mobile-menu-close" id="mobile-close" aria-label="Close menu">
+                    <span>&times;</span>
+                </button>
+                <li><a href="/en/" data-i18n="nav_home">Home</a></li>
+                <li><a href="/en/storitve/" data-i18n="nav_services">Services</a></li>
+                <li><a href="/en/blog/" class="active" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/en/faq/" data-i18n="nav_faq">FAQ</a></li>
+                <li>
+                    <div class="nav-right-group">
+                        <div class="lang-switcher">
+                            <a href="/blog/">SL</a>
+                            <span>|</span>
+                            <a href="/en/blog/" class="active">EN</a>
+                        </div>
+                        <a href="/en/kontakt/" class="btn-primary" data-i18n="nav_contact">Contact</a>
+                    </div>
                 </li>
-                <li><a href="/kontakt/" class="btn-primary" data-i18n="nav_contact">Contact</a></li>
             </ul>
             <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">
                 <span></span>
@@ -138,13 +144,13 @@
                         <div class="blog-card-content">
                             <div class="blog-card-meta">
                                 <span class="blog-category" data-i18n="blog_cat_automation">Automation</span>
-                                <span>📅 Dec 24, 2024</span>
+                                <span>📅 Dec 24, 2025</span>
                             </div>
                             <h3 data-i18n="blog_p1_title">Business Automation for Small Businesses: A Complete Guide
                             </h3>
                             <p data-i18n="blog_p1_desc">Discover how your small business can save 10+ hours per week
                                 with automation...</p>
-                            <a href="/blog/avtomatizacija-poslovanja-za-mala-podjetja.html" class="blog-more-link"
+                            <a href="/en/blog/avtomatizacija-poslovanja-za-mala-podjetja.html" class="blog-more-link"
                                 data-i18n="blog_read_more">Read more →</a>
                         </div>
                     </article>
@@ -153,13 +159,13 @@
                         <div class="blog-card-content">
                             <div class="blog-card-meta">
                                 <span class="blog-category" data-i18n="blog_cat_web">Websites</span>
-                                <span>📅 Dec 20, 2024</span>
+                                <span>📅 Dec 28, 2025</span>
                             </div>
-                            <h3 data-i18n="blog_p2_title">5 Key Elements of a Website That Actually Sells</h3>
+                            <h3 data-i18n="blog_p2_title">Why Small Businesses Need a Professional Website</h3>
                             <p data-i18n="blog_p2_desc">Is your website just a digital business card or a powerful sales
                                 tool? Learn what makes the difference...</p>
-                            <a href="/blog/5-kljucnih-elementov-spletne-strani-ki-prodaja.html" class="blog-more-link"
-                                data-i18n="blog_read_more">Read more →</a>
+                            <a href="/en/blog/zakaj-mala-podjetja-potrebujejo-profesionalno-spletno-stran.html"
+                                class="blog-more-link" data-i18n="blog_read_more">Read more →</a>
                         </div>
                     </article>
                 </div>
@@ -179,7 +185,7 @@
     </footer>
 
     <!-- Floating CTA Button -->
-    <a href="/kontakt/" class="floating-cta" id="floating-cta" aria-label="Free Consultation">
+    <a href="/en/kontakt/" class="floating-cta" id="floating-cta" aria-label="Free Consultation">
         <span class="floating-cta-icon">💬</span>
         <span class="floating-cta-text" data-i18n="floating_cta_text">Free Consultation</span>
     </a>

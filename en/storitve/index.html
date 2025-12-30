@@ -34,7 +34,6 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
 
@@ -165,16 +164,23 @@
                 <span class="logo-text">ddeco<span>.si</span></span>
             </a>
             <ul class="nav-links">
-                <li><a href="/" data-i18n="nav_home">Home</a></li>
-                <li><a href="/storitve/" class="active" data-i18n="nav_services">Services</a></li>
-                <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>
-                <li><a href="/faq/" data-i18n="nav_faq">FAQ</a></li>
-                <li class="lang-switcher">
-                    <a href="/storitve/">SL</a>
-                    <span>|</span>
-                    <a href="/en/storitve/" class="active">EN</a>
+                <button class="mobile-menu-close" id="mobile-close" aria-label="Close menu">
+                    <span>&times;</span>
+                </button>
+                <li><a href="/en/" data-i18n="nav_home">Home</a></li>
+                <li><a href="/en/storitve/" class="active" data-i18n="nav_services">Services</a></li>
+                <li><a href="/en/blog/" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/en/faq/" data-i18n="nav_faq">FAQ</a></li>
+                <li>
+                    <div class="nav-right-group">
+                        <div class="lang-switcher">
+                            <a href="/storitve/">SL</a>
+                            <span>|</span>
+                            <a href="/en/storitve/" class="active">EN</a>
+                        </div>
+                        <a href="/en/kontakt/" class="btn-primary" data-i18n="nav_contact">Contact</a>
+                    </div>
                 </li>
-                <li><a href="/kontakt/" class="btn-primary" data-i18n="nav_contact">Contact</a></li>
             </ul>
             <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">
                 <span></span>
@@ -266,7 +272,7 @@
                         growth?</span></h2>
                 <p data-i18n="landing_cta_desc">Contact us for a free consultation and together we find the best
                     solution for your business.</p>
-                <a href="/kontakt/" class="btn-primary" data-i18n="hero_btn_consult">Free Consultation →</a>
+                <a href="/en/kontakt/" class="btn-primary" data-i18n="hero_btn_consult">Free Consultation →</a>
             </div>
         </section>
     </main>
@@ -283,7 +289,7 @@
     </footer>
 
     <!-- Floating CTA Button -->
-    <a href="/kontakt/" class="floating-cta" id="floating-cta" aria-label="Free Consultation">
+    <a href="/en/kontakt/" class="floating-cta" id="floating-cta" aria-label="Free Consultation">
         <span class="floating-cta-icon">💬</span>
         <span class="floating-cta-text" data-i18n="floating_cta_text">Free Consultation</span>
     </a>

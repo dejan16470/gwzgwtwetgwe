@@ -110,7 +110,10 @@
         "exit_offer_part2": " vaše trenutne spletne prisotnosti v vrednosti 97€!",
         "exit_subtext": "Odkrijte, kaj vas stane stranke in kako to popraviti.",
         "exit_btn": "Želim brezplačno analizo →",
-        "exit_privacy": "🔒 Vaša zasebnost je varna. Brez spama."
+        "exit_privacy": "🔒 Vaša zasebnost je varna. Brez spama.",
+        "form_sending": "Pošiljanje...",
+        "form_success": "✓ Sporočilo uspešno poslano!",
+        "form_error": "✗ Napaka pri pošiljanju"
     },
     "en": {
         "nav_home": "Home",
@@ -223,6 +226,9 @@
         "exit_offer_part2": " of your current online presence worth €97!",
         "exit_subtext": "Discover what's costing you customers and how to fix it.",
         "exit_btn": "I want a free analysis →",
-        "exit_privacy": "🔒 Your privacy is safe. No spam."
+        "exit_privacy": "🔒 Your privacy is safe. No spam.",
+        "form_sending": "Sending...",
+        "form_success": "✓ Message sent successfully!",
+        "form_error": "✗ Error sending message"
     }
 }
