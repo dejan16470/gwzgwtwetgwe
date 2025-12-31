@@ -42,8 +42,40 @@ const translatePage = () => {
     });
 };
 
+// Popup Injection Logic
+const injectExitPopup = () => {
+    if (document.getElementById('exit-popup')) return;
+
+    const popupHTML = `
+    <div class="exit-popup-overlay" id="exit-popup" aria-hidden="true">
+        <div class="exit-popup glass-card" role="dialog" aria-labelledby="exit-popup-title">
+            <button class="exit-popup-close" id="exit-popup-close" aria-label="Zapri">&times;</button>
+            <div class="exit-popup-content">
+                <div class="exit-popup-emoji">🎁</div>
+                <h2 id="exit-popup-title" data-i18n="exit_title">Preden odideš...</h2>
+                <p class="exit-popup-offer">
+                    <span data-i18n="exit_offer_part1">Pridobite </span>
+                    <span data-i18n="exit_offer_span">brezplačno analizo</span>
+                    <span data-i18n="exit_offer_part2"> vaše trenutne spletne prisotnosti v vrednosti 97€!</span>
+                </p>
+                <p class="exit-popup-subtext" data-i18n="exit_subtext">Odkrijte, kaj vas stane stranke in kako to popraviti.</p>
+                <form class="exit-popup-form" id="exit-popup-form">
+                    <input type="email" id="exit-email" placeholder="Vaš e-naslov" required autocomplete="email" data-i18n="form_email">
+                    <button type="submit" class="btn-primary" data-i18n="exit_btn">Želim brezplačno analizo →</button>
+                </form>
+                <p class="exit-popup-privacy" data-i18n="exit_privacy">🔒 Vaša zasebnost je varna. Brez spama.</p>
+            </div>
+        </div>
+    </div>`;
+    document.body.insertAdjacentHTML('beforeend', popupHTML);
+};
+
 // Initialize translation
-document.addEventListener('DOMContentLoaded', translatePage);
+document.addEventListener('DOMContentLoaded', () => {
+    injectExitPopup();
+    translatePage();
+    initExitPopupHandlers();
+});
 
 // Header scroll effect & Floating CTA visibility
 const header = document.getElementById('header');
@@ -187,31 +219,121 @@ if (navLinks && header && mobileToggle) {
     });
 }
 
-// Exit Intent Popup
-const exitPopup = document.getElementById('exit-popup');
-const exitPopupClose = document.getElementById('exit-popup-close');
-const exitPopupForm = document.getElementById('exit-popup-form');
-let exitPopupShown = false;
+// Handle exit popup form submission
+function initExitPopupHandlers() {
+    const exitPopup = document.getElementById('exit-popup');
+    const exitPopupClose = document.getElementById('exit-popup-close');
+    const exitPopupForm = document.getElementById('exit-popup-form');
 
-// Check if popup was already shown in this session
+    if (exitPopupForm) {
+        exitPopupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = exitPopupForm.querySelector('button');
+            const input = exitPopupForm.querySelector('input');
+            const originalText = btn?.innerText;
+
+            const formData = {
+                email: input?.value,
+                source: 'exit_intent_popup',
+                page: window.location.pathname
+            };
+
+            if (btn) {
+                btn.innerText = getTranslation('form_sending');
+                btn.disabled = true;
+            }
+
+            try {
+                const response = await fetch('https://n8n-self-host-dejan.onrender.com/webhook/fc3d2754-98b3-4244-8a2b-f14bb4131e0d', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    if (btn) {
+                        btn.innerText = getTranslation('form_success');
+                        btn.style.background = '#00c853';
+                    }
+
+                    setTimeout(() => {
+                        hideExitPopup();
+                        if (btn && originalText) {
+                            btn.innerText = originalText;
+                            btn.style.background = '';
+                            btn.disabled = false;
+                        }
+                        if (input) {
+                            input.value = '';
+                        }
+                    }, 2000);
+                } else {
+                    throw new Error('Webhook error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                if (btn) {
+                    btn.innerText = getTranslation('form_error');
+                    btn.style.background = '#f44336';
+                }
+                setTimeout(() => {
+                    if (btn && originalText) {
+                        btn.innerText = originalText;
+                        btn.style.background = '';
+                        btn.disabled = false;
+                    }
+                }, 3000);
+            }
+        });
+    }
+
+    // Close popup handlers
+    if (exitPopupClose) {
+        exitPopupClose.addEventListener('click', hideExitPopup);
+    }
+
+    // Close on overlay click (not on popup content)
+    if (exitPopup) {
+        exitPopup.addEventListener('click', (e) => {
+            if (e.target === exitPopup) {
+                hideExitPopup();
+            }
+        });
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && exitPopup?.classList.contains('active')) {
+            hideExitPopup();
+        }
+    });
+
+    initExitIntentDetection();
+}
+
+let exitPopupShown = false;
 const popupDismissed = sessionStorage.getItem('exitPopupDismissed');
 
-// Exit intent detection (mouse leaves viewport at top)
-document.addEventListener('mouseleave', (e) => {
-    // Only trigger when mouse leaves from the top of the page
-    if (e.clientY < 10 && !exitPopupShown && !popupDismissed) {
-        showExitPopup();
-    }
-});
+function initExitIntentDetection() {
+    // Exit intent detection (mouse leaves viewport at top)
+    document.addEventListener('mouseleave', (e) => {
+        if (e.clientY < 10 && !exitPopupShown && !popupDismissed) {
+            showExitPopup();
+        }
+    });
 
-// Also show after 30 seconds if user hasn't interacted much
-let exitTimeout = setTimeout(() => {
-    if (!exitPopupShown && !popupDismissed && window.scrollY < 500) {
-        showExitPopup();
-    }
-}, 30000);
+    // Also show after 30 seconds if user hasn't interacted much
+    setTimeout(() => {
+        if (!exitPopupShown && !popupDismissed && window.scrollY < 500) {
+            showExitPopup();
+        }
+    }, 30000);
+}
 
 function showExitPopup() {
+    const exitPopup = document.getElementById('exit-popup');
     if (exitPopup && !exitPopupShown) {
         exitPopup.classList.add('active');
         exitPopup.setAttribute('aria-hidden', 'false');
@@ -221,68 +343,13 @@ function showExitPopup() {
 }
 
 function hideExitPopup() {
+    const exitPopup = document.getElementById('exit-popup');
     if (exitPopup) {
         exitPopup.classList.remove('active');
         exitPopup.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
         sessionStorage.setItem('exitPopupDismissed', 'true');
     }
-}
-
-// Close popup handlers
-if (exitPopupClose) {
-    exitPopupClose.addEventListener('click', hideExitPopup);
-}
-
-// Close on overlay click (not on popup content)
-if (exitPopup) {
-    exitPopup.addEventListener('click', (e) => {
-        if (e.target === exitPopup) {
-            hideExitPopup();
-        }
-    });
-}
-
-// Close on Escape key
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && exitPopup?.classList.contains('active')) {
-        hideExitPopup();
-    }
-});
-
-// Handle exit popup form submission
-if (exitPopupForm) {
-    exitPopupForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const btn = exitPopupForm.querySelector('button');
-        const input = exitPopupForm.querySelector('input');
-        const originalText = btn?.innerText;
-
-        if (btn) {
-            btn.innerText = getTranslation('form_sending');
-            btn.disabled = true;
-        }
-
-        // Simulate submission (replace with actual API call if needed)
-        setTimeout(() => {
-            if (btn) {
-                btn.innerText = getTranslation('form_success');
-                btn.style.background = '#00c853';
-            }
-
-            setTimeout(() => {
-                hideExitPopup();
-                if (btn && originalText) {
-                    btn.innerText = originalText;
-                    btn.style.background = '';
-                    btn.disabled = false;
-                }
-                if (input) {
-                    input.value = '';
-                }
-            }, 2000);
-        }, 1000);
-    });
 }
 
 // Scroll to Top Button
